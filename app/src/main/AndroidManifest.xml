@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:label="UU Hook"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.DeviceDefault">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="UU加速器 免广告领时长 探测/实验模块" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/module_scope" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="UU Hook"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 目标进程（com.netease.uu）通过它读取开关，避免依赖 settings put global -->
+        <provider
+            android:name=".ConfigProvider"
+            android:authorities="com.abu.uuhook.config"
+            android:exported="true" />
+
+        <!-- 主通道：显式广播。LSPosed 会隐藏模块 provider，但广播不受影响 -->
+        <receiver
+            android:name=".ConfigReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.abu.uuhook.CONFIG_REQUEST" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
